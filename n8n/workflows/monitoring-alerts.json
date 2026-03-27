@@ -1,0 +1,170 @@
+{
+  "name": "Monitoring Alert Handler",
+  "nodes": [
+    {
+      "parameters": {
+        "path": "monitoring-alert",
+        "responseMode": "responseNode",
+        "options": {
+          "rawBody": false
+        }
+      },
+      "id": "webhook-trigger",
+      "name": "Webhook Trigger",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [250, 300],
+      "webhookId": "monitoring-alert"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://backend:3000/api/ai/process-alert",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "x-api-key",
+              "value": "={{$env.BACKEND_API_KEY}}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.body) }}",
+        "options": {
+          "timeout": 30000,
+          "retry": {
+            "maxRetries": 3,
+            "retryInterval": 2000
+          }
+        }
+      },
+      "id": "ai-process",
+      "name": "AI Alert Processor",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4,
+      "position": [470, 300]
+    },
+    {
+      "parameters": {
+        "resource": "databasePage",
+        "operation": "create",
+        "databaseId": "={{$env.NOTION_TASKS_DB_ID}}",
+        "title": "={{$json.notionTaskTitle || 'Alert: ' + $('Webhook Trigger').item.json.body.alert_type}}",
+        "propertiesUi": {
+          "propertyValues": [
+            {
+              "key": "Severity",
+              "value": "={{$json.severity}}"
+            },
+            {
+              "key": "Status",
+              "value": "Open"
+            },
+            {
+              "key": "Action Required",
+              "value": "={{$json.actionRequired}}"
+            },
+            {
+              "key": "Source",
+              "value": "Site24x7"
+            }
+          ]
+        },
+        "additionalFields": {
+          "children": {
+            "UiPageValues": {
+              "pageValues": [
+                {
+                  "type": "text",
+                  "text": {
+                    "content": "={{$json.notionTaskDescription || $json.summary}}"
+                  }
+                }
+              ]
+            }
+          }
+        }
+      },
+      "id": "notion-create",
+      "name": "Create Notion Task",
+      "type": "n8n-nodes-base.notion",
+      "typeVersion": 2,
+      "position": [690, 300],
+      "credentials": {
+        "notionApi": {
+          "id": "notion-credentials",
+          "name": "Notion API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ success: true, taskId: $('Create Notion Task').item.json.id, severity: $('AI Alert Processor').item.json.severity }) }}"
+      },
+      "id": "respond-success",
+      "name": "Respond Success",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [910, 300]
+    }
+  ],
+  "connections": {
+    "Webhook Trigger": {
+      "main": [
+        [
+          {
+            "node": "AI Alert Processor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Alert Processor": {
+      "main": [
+        [
+          {
+            "node": "Create Notion Task",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Notion Task": {
+      "main": [
+        [
+          {
+            "node": "Respond Success",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "saveManualExecutions": true,
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "tags": [
+    {
+      "name": "monitoring"
+    },
+    {
+      "name": "alerts"
+    },
+    {
+      "name": "notion"
+    }
+  ]
+}

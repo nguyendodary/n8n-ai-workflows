@@ -1,0 +1,45 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# Docker volumes
+docker/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Git
+.git/
+.gitignore
+
+# Env files (keep .env.example only in image)
+.env
+.env.local
+.env.*.local
+
+# n8n data
+.n8n/
+
+# Test coverage
+coverage/
+
+# Build outputs
+dist/
+build/
+
+# Misc
+*.md
+!README.md

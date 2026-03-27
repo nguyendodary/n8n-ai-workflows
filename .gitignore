@@ -1,0 +1,36 @@
+# Environment
+.env
+*.env.local
+
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# Docker volumes
+docker/volumes/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# n8n data
+.n8n/
+
+# Coverage
+coverage/
+
+# Build
+dist/
+build/

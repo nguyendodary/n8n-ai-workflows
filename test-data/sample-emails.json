@@ -1,0 +1,50 @@
+{
+  "priority": {
+    "id": "msg_001",
+    "threadId": "thread_001",
+    "subject": "Urgent: Production server down",
+    "from": {
+      "value": [
+        {
+          "name": "John Smith",
+          "address": "john.smith@company.com"
+        }
+      ]
+    },
+    "snippet": "Hi, our production server at api.company.com is returning 503 errors. This started 10 minutes ago and is affecting all customers. Please investigate immediately.",
+    "date": "2026-03-27T10:30:00Z",
+    "labelIds": ["INBOX", "UNREAD"]
+  },
+  "newsletter": {
+    "id": "msg_002",
+    "threadId": "thread_002",
+    "subject": "Weekly Tech Digest - AI Trends March 2026",
+    "from": {
+      "value": [
+        {
+          "name": "Tech Newsletter",
+          "address": "newsletter@techdigest.io"
+        }
+      ]
+    },
+    "snippet": "This week in AI: New breakthroughs in reasoning models, enterprise adoption surges 40%, and more. Unsubscribe here.",
+    "date": "2026-03-27T09:00:00Z",
+    "labelIds": ["INBOX", "UNREAD"]
+  },
+  "monitoring": {
+    "id": "msg_003",
+    "threadId": "thread_003",
+    "subject": "[ALERT] High CPU usage on web-server-01",
+    "from": {
+      "value": [
+        {
+          "name": "Site24x7 Alerts",
+          "address": "alerts@site24x7.com"
+        }
+      ]
+    },
+    "snippet": "Monitor: web-server-01 | CPU usage has exceeded 90% for the last 5 minutes. Current value: 94.2%. Please check the server.",
+    "date": "2026-03-27T08:45:00Z",
+    "labelIds": ["INBOX", "UNREAD"]
+  }
+}
